@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3f1ec;
+  --ink: #17160f;
+  --muted: #6d695f;
+  --rule: #d8d4ca;
+  --signal: #b83a18;
+  --raised: #ebe8e1;
+  --card: #fbfaf7;
+  --card-shadow: 0 1px 0 rgb(23 22 15 / 0.03), 0 18px 40px -26px rgb(23 22 15 / 0.35);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111110;
+    --ink: #ebe9e3;
+    --muted: #8f8b82;
+    --rule: #2a2926;
+    --signal: #ff7247;
+    --raised: #1a1a18;
+    --card: #181816;
+    --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 18px 40px -22px rgb(0 0 0 / 0.75);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-raised: var(--raised);
+  --color-card: var(--card);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  box-shadow: var(--card-shadow);
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  padding: 0.5rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.field:focus {
+  border-color: var(--signal);
+}
+
+.field[aria-invalid='true'] {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 8%, var(--paper));
+}
+
+/* Bilah peta ruang alamat: area kosong diarsir. */
+.free-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--muted) 25%, transparent) 5px 6px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

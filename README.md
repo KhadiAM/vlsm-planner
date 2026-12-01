@@ -4,6 +4,8 @@ Alat web untuk membagi satu blok alamat IPv4 ke beberapa subnet dengan VLSM
 (Variable Length Subnet Mask), lalu membuat konfigurasi Cisco IOS untuk router,
 switch, dan DHCP dari hasil pembagiannya.
 
+**Coba langsung:** https://khadiam.github.io/vlsm-planner/
+
 ![Tampilan VLSM Planner](docs/screenshot.png)
 
 ## Fitur
@@ -65,7 +67,7 @@ Ada di [`src/lib/cisco.js`](src/lib/cisco.js).
 
 ```bash
 npm install
-npm run dev     # http://localhost:5173
+npm run dev     # http://localhost:5173/vlsm-planner/
 npm test        # unit test algoritma dan pembuat konfigurasi
 npm run build
 ```
@@ -81,6 +83,9 @@ src/
   lib/vlsm.test.js   unit test (Vitest)
   App.jsx            tampilan
 ```
+
+Setiap push ke `main` menjalankan test, build, lalu menerbitkan hasilnya ke
+GitHub Pages lewat [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ## Teknologi
 

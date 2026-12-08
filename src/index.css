@@ -1,100 +1,98 @@
 @import "tailwindcss";
 
+/* Konsol gelap. Warna subnet dibedakan agar peta alamat mudah dibaca. */
 :root {
-  --paper: #f3f1ec;
-  --ink: #17160f;
-  --muted: #6d695f;
-  --rule: #d8d4ca;
-  --signal: #b83a18;
-  --raised: #ebe8e1;
-  --card: #fbfaf7;
-  --card-shadow: 0 1px 0 rgb(23 22 15 / 0.03), 0 18px 40px -26px rgb(23 22 15 / 0.35);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #111110;
-    --ink: #ebe9e3;
-    --muted: #8f8b82;
-    --rule: #2a2926;
-    --signal: #ff7247;
-    --raised: #1a1a18;
-    --card: #181816;
-    --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 18px 40px -22px rgb(0 0 0 / 0.75);
-    color-scheme: dark;
-  }
+  --bg: #0e1214;
+  --panel: #141a1d;
+  --line: #243036;
+  --text: #d5dde0;
+  --dim: #7b8a91;
+  --cyan: #4fd1c5;
+  --amber: #f2b84b;
+  --green: #86d993;
+  --magenta: #e38bc0;
+  --blue: #7aa9f2;
+  --red: #f0716a;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-rule: var(--rule);
-  --color-signal: var(--signal);
-  --color-raised: var(--raised);
-  --color-card: var(--card);
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-dim: var(--dim);
+  --color-cyan: var(--cyan);
+  --color-amber: var(--amber);
+  --color-green: var(--green);
+  --color-magenta: var(--magenta);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html,
 body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--signal);
-  color: var(--paper);
+  background: var(--cyan);
+  color: var(--bg);
 }
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--signal);
+    outline: 1px solid var(--cyan);
     outline-offset: 2px;
   }
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-  box-shadow: var(--card-shadow);
+/* Panel berjudul, mirip jendela di terminal multiplexer. */
+.pane {
+  border: 1px solid var(--line);
+  background: var(--panel);
 }
 
-.field {
+.pane-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.4rem 0.75rem;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.cell {
   width: 100%;
-  border: 1px solid var(--rule);
-  border-radius: 0.6rem;
-  background: var(--paper);
-  padding: 0.5rem 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.25rem;
   outline: none;
-  transition: border-color 0.15s;
+  color: var(--text);
 }
 
-.field:focus {
-  border-color: var(--signal);
+.cell:focus {
+  border-bottom-color: var(--cyan);
 }
 
-.field[aria-invalid='true'] {
-  border-color: var(--signal);
-  background: color-mix(in srgb, var(--signal) 8%, var(--paper));
+.cell[aria-invalid='true'] {
+  border-bottom-color: var(--red);
+  color: var(--red);
 }
 
-/* Bilah peta ruang alamat: area kosong diarsir. */
 .free-hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 5px,
-    color-mix(in srgb, var(--muted) 25%, transparent) 5px 6px
-  );
+  background-image: repeating-linear-gradient(-45deg, transparent 0 4px, rgb(123 138 145 / 0.25) 4px 5px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  *, *::before, *::after { transition: none !important; }
 }

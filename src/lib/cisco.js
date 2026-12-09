@@ -60,3 +60,30 @@ export function toCsv(plan) {
   const esc = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
   return [head, ...rows].map((r) => r.map(esc).join(',')).join('\n');
 }
+
+// Mode konfigurasi setelah sebuah perintah global dijalankan.
+function modeAfter(cmd) {
+  if (/^interface \S+\.\d+$/.test(cmd)) return 'config-subif';
+  if (/^interface /.test(cmd)) return 'config-if';
+  if (/^vlan \d+$/.test(cmd)) return 'config-vlan';
+  if (/^ip dhcp pool /.test(cmd)) return 'dhcp-config';
+  return 'config';
+}
+
+// Menampilkan konfigurasi seperti saat diketik di console, lengkap dengan prompt tiap mode.
+// Hasilnya: [{ prompt, text }]; prompt kosong berarti baris keluaran dari perangkat.
+export function consoleTranscript(config, hostname = 'R1') {
+  const out = [
+    { prompt: `${hostname}#`, text: 'configure terminal' },
+    { prompt: '', text: 'Enter configuration commands, one per line.  End with CNTL/Z.' },
+  ];
+  let mode = 'config';
+  for (const raw of config.split('\n')) {
+    const text = raw.trim();
+    if (!text) continue;
+    out.push({ prompt: `${hostname}(${mode})#`, text });
+    if (!raw.startsWith(' ') && !text.startsWith('!')) mode = modeAfter(text);
+  }
+  out.push({ prompt: `${hostname}(${mode})#`, text: 'end' }, { prompt: `${hostname}#`, text: '' });
+  return out;
+}

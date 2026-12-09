@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseCidr, prefixForHosts, rangeToCidrs, intToIp } from './ip';
 import { planVlsm } from './vlsm';
-import { dhcpConfig, routerConfig, switchConfig, toCiscoName, toCsv } from './cisco';
+import { consoleTranscript, dhcpConfig, routerConfig, switchConfig, toCiscoName, toCsv } from './cisco';
 
 describe('ip', () => {
   it('menormalkan alamat ke network-nya', () => {
@@ -112,5 +112,21 @@ describe('cisco', () => {
     const csv = toCsv(plan).split('\n');
     expect(csv[0]).toMatch(/^Nama,VLAN/);
     expect(csv[1]).toContain('Staf Kantor,10,50,192.168.10.0,/26');
+  });
+});
+
+describe('consoleTranscript', () => {
+  it('menampilkan prompt sesuai mode IOS', () => {
+    const cfg = ['interface Gi0/0', ' no shutdown', '!', 'interface Gi0/0.10', ' encapsulation dot1Q 10', 'vlan 10', ' name STAF', 'ip dhcp pool STAF', ' network 10.0.0.0 255.255.255.0'].join('\n');
+    const t = consoleTranscript(cfg, 'R1');
+    const p = (text) => t.find((l) => l.text === text).prompt;
+    expect(t[0]).toEqual({ prompt: 'R1#', text: 'configure terminal' });
+    expect(p('no shutdown')).toBe('R1(config-if)#');
+    expect(p('!')).toBe('R1(config-if)#');
+    expect(p('interface Gi0/0.10')).toBe('R1(config-if)#');
+    expect(p('encapsulation dot1Q 10')).toBe('R1(config-subif)#');
+    expect(p('name STAF')).toBe('R1(config-vlan)#');
+    expect(p('network 10.0.0.0 255.255.255.0')).toBe('R1(dhcp-config)#');
+    expect(t.at(-2)).toEqual({ prompt: 'R1(dhcp-config)#', text: 'end' });
   });
 });

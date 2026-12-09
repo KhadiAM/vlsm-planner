@@ -18,6 +18,9 @@ switch, dan DHCP dari hasil pembagiannya.
   - **Router**: subinterface router-on-a-stick (`encapsulation dot1Q`) untuk tiap VLAN.
   - **Switch**: pembuatan VLAN dan port trunk.
   - **DHCP**: `excluded-address` untuk gateway dan pool per VLAN.
+- Konfigurasi ditampilkan seperti sesi console PuTTY ke R1 dan SW1, lengkap dengan
+  prompt tiap mode (`(config-if)`, `(config-subif)`, `(config-vlan)`, `(dhcp-config)`),
+  supaya terlihat perintah mana masuk ke mode mana.
 - Opsi /31 untuk link point-to-point (RFC 3021).
 - Ekspor tabel ke CSV, salin atau unduh konfigurasi, dan link yang bisa dibagikan
   (seluruh rencana tersimpan di bagian `#` pada URL).
@@ -89,4 +92,4 @@ GitHub Pages lewat [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ## Teknologi
 
-React 19, Vite, Tailwind CSS, Vitest. Font: Red Hat Text dan Red Hat Mono.
+React 19, Vite, Tailwind CSS, Vitest. Tanpa font web: dialog memakai Segoe UI, console memakai Courier New seperti bawaan PuTTY.

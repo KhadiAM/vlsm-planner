@@ -1,110 +1,178 @@
 @import "tailwindcss";
 
 /*
-  Konsol jaringan yang tenang: latar abu gelap, aksen amber seperti lampu port switch.
-  Monospace hanya untuk alamat IP dan konfigurasi, teks antarmuka memakai Red Hat Text.
+  Meniru alat yang benar-benar dipakai untuk console ke perangkat Cisco:
+  jendela dialog Windows untuk isian, dan PuTTY dengan warna serta font bawaannya
+  (latar hitam, teks #BBBBBB, Courier New).
 */
 :root {
-  --bg: #15181b;
-  --panel: #1c2024;
-  --line: #2f353b;
-  --text: #e2e5e8;
-  --dim: #8e979f;
-  --amber: #f2a93b;
-  --kw: #82b4f0; /* kata kunci IOS */
-  --ip: #f0c75e; /* alamat di konfigurasi */
-  --red: #f07a6e;
-  color-scheme: dark;
+  --desk: #2e5568;
+  --face: #f0f0f0; /* permukaan dialog Windows */
+  --edge: #adadad;
+  --field: #7a7a7a;
+  --text: #000;
+  --dim: #5f5f5f;
+  --hl: #0078d7; /* sorotan Windows */
+  --hl-soft: #cce8ff;
+  --putty-fg: #bbbbbb;
+  --putty-bold: #ffffff;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-panel: var(--panel);
-  --color-line: var(--line);
-  --color-text: var(--text);
+  --color-desk: var(--desk);
+  --color-face: var(--face);
+  --color-edge: var(--edge);
   --color-dim: var(--dim);
-  --color-amber: var(--amber);
-  --color-kw: var(--kw);
-  --color-ip: var(--ip);
-  --color-red: var(--red);
-  --font-sans: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Red Hat Display", "Red Hat Text", sans-serif;
-  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+  --color-hl: var(--hl);
+  --color-hl-soft: var(--hl-soft);
+  --color-putty: var(--putty-fg);
+  --font-sans: "Segoe UI", Tahoma, system-ui, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
 }
 
 html,
 body {
-  background: var(--bg);
+  background: var(--desk);
   color: var(--text);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection {
-  background: var(--amber);
-  color: var(--bg);
+  font-size: 13px;
 }
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--amber);
-    outline-offset: 2px;
+    outline: 1px dotted #000;
+    outline-offset: 1px;
   }
 }
 
-.pane {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel);
+/* Jendela: bingkai tipis, bilah judul putih. */
+.win {
+  background: var(--face);
+  border: 1px solid #6b6b6b;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
-.pane-title {
+.win-title {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
-  border-bottom: 1px solid var(--line);
-  padding: 0.7rem 1rem;
-  font-size: 0.95rem;
-  font-weight: 600;
+  align-items: center;
+  gap: 0.5rem;
+  height: 31px;
+  padding-left: 0.6rem;
+  background: #fff;
+  font-size: 12px;
+  user-select: none;
 }
 
-.cell {
+.win-ctl {
+  display: flex;
+  margin-left: auto;
+  height: 100%;
+}
+
+.win-ctl span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  font-size: 11px;
+}
+
+/* Group box seperti di dialog Windows. */
+fieldset.group {
+  border: 1px solid #dcdcdc;
+  padding: 0.35rem 0.6rem 0.6rem;
+}
+
+fieldset.group > legend {
+  padding: 0 0.25rem;
+  color: #0b3a82;
+}
+
+.field {
   width: 100%;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0.35rem 0.5rem;
+  background: #fff;
+  border: 1px solid var(--field);
+  padding: 2px 4px;
+  height: 23px;
   outline: none;
-  color: var(--text);
 }
 
-.cell:focus {
-  border-color: var(--amber);
-}
-
-.cell[aria-invalid='true'] {
-  border-color: var(--red);
-  color: var(--red);
-}
+.field:hover { border-color: #000; }
+.field:focus { border-color: var(--hl); }
+.field[aria-invalid='true'] { border-color: #e81123; background: #fff4f4; }
 
 .btn {
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0.3rem 0.7rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text);
+  min-width: 75px;
+  height: 23px;
+  padding: 0 0.6rem;
+  background: #e1e1e1;
+  border: 1px solid var(--edge);
+  white-space: nowrap;
 }
 
-.btn:hover {
-  border-color: var(--dim);
+.btn:hover { background: #e5f1fb; border-color: var(--hl); }
+.btn:active { background: var(--hl-soft); }
+
+/* Daftar kategori di kiri dialog. */
+.tree button {
+  display: block;
+  width: 100%;
+  padding: 1px 4px;
+  text-align: left;
+}
+
+.tree button[aria-current='true'] {
+  background: var(--hl);
+  color: #fff;
+}
+
+/* List view (tampilan Details). */
+.listview th {
+  border-right: 1px solid #e5e5e5;
+  padding: 3px 8px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.listview td {
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.listview tbody tr:hover { background: #e5f3ff; }
+
+.statusbar {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid #d7d7d7;
+  background: var(--face);
+  font-size: 12px;
+}
+
+.statusbar > span {
+  padding: 3px 10px;
+  border-right: 1px solid #d7d7d7;
+  white-space: nowrap;
+}
+
+/* Console PuTTY dengan warna bawaan. */
+.putty {
+  background: #000;
+  color: var(--putty-fg);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background: var(--putty-fg);
 }
 
 .free-hatch {
-  background-image: repeating-linear-gradient(-45deg, transparent 0 4px, rgb(142 151 159 / 0.25) 4px 5px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  background-image: repeating-linear-gradient(-45deg, #fff 0 3px, #d9d9d9 3px 4px);
 }

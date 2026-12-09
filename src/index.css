@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
-/* Konsol gelap. Warna subnet dibedakan agar peta alamat mudah dibaca. */
+/*
+  Konsol jaringan yang tenang: latar abu gelap, aksen amber seperti lampu port switch.
+  Monospace hanya untuk alamat IP dan konfigurasi, teks antarmuka memakai Red Hat Text.
+*/
 :root {
-  --bg: #0e1214;
-  --panel: #141a1d;
-  --line: #243036;
-  --text: #d5dde0;
-  --dim: #7b8a91;
-  --cyan: #4fd1c5;
-  --amber: #f2b84b;
-  --green: #86d993;
-  --magenta: #e38bc0;
-  --blue: #7aa9f2;
-  --red: #f0716a;
+  --bg: #15181b;
+  --panel: #1c2024;
+  --line: #2f353b;
+  --text: #e2e5e8;
+  --dim: #8e979f;
+  --amber: #f2a93b;
+  --kw: #82b4f0; /* kata kunci IOS */
+  --ip: #f0c75e; /* alamat di konfigurasi */
+  --red: #f07a6e;
   color-scheme: dark;
 }
 
@@ -22,75 +23,86 @@
   --color-line: var(--line);
   --color-text: var(--text);
   --color-dim: var(--dim);
-  --color-cyan: var(--cyan);
   --color-amber: var(--amber);
-  --color-green: var(--green);
-  --color-magenta: var(--magenta);
-  --color-blue: var(--blue);
+  --color-kw: var(--kw);
+  --color-ip: var(--ip);
   --color-red: var(--red);
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Red Hat Display", "Red Hat Text", sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
 }
 
 html,
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 14px;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--cyan);
+  background: var(--amber);
   color: var(--bg);
 }
 
 @layer base {
   :focus-visible {
-    outline: 1px solid var(--cyan);
+    outline: 2px solid var(--amber);
     outline-offset: 2px;
   }
 }
 
-/* Panel berjudul, mirip jendela di terminal multiplexer. */
 .pane {
   border: 1px solid var(--line);
+  border-radius: 6px;
   background: var(--panel);
 }
 
 .pane-title {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
   border-bottom: 1px solid var(--line);
-  padding: 0.4rem 0.75rem;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dim);
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .cell {
   width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 0.35rem 0.25rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
   outline: none;
   color: var(--text);
 }
 
 .cell:focus {
-  border-bottom-color: var(--cyan);
+  border-color: var(--amber);
 }
 
 .cell[aria-invalid='true'] {
-  border-bottom-color: var(--red);
+  border-color: var(--red);
   color: var(--red);
 }
 
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.btn:hover {
+  border-color: var(--dim);
+}
+
 .free-hatch {
-  background-image: repeating-linear-gradient(-45deg, transparent 0 4px, rgb(123 138 145 / 0.25) 4px 5px);
+  background-image: repeating-linear-gradient(-45deg, transparent 0 4px, rgb(142 151 159 / 0.25) 4px 5px);
 }
 
 @media (prefers-reduced-motion: reduce) {

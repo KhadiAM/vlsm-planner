@@ -89,4 +89,4 @@ GitHub Pages lewat [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ## Teknologi
 
-React 19, Vite, Tailwind CSS, Vitest. Font: JetBrains Mono.
+React 19, Vite, Tailwind CSS, Vitest. Font: Red Hat Text dan Red Hat Mono.
